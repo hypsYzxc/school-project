@@ -149,7 +149,7 @@ setTimeout(function(){$('card').classList.add(i%2?'outu':'outl')},350);
 setTimeout(function(){i++;if(i<Q.length){render()}else{$('seg').innerHTML='';$('card').className='card';result()}},650)});
 // результат
 // Вставь сюда ссылку на свой Cloudflare Worker, например https://имя.твой-аккаунт.workers.dev
-var WORKER_URL='';
+var WORKER_URL='white-bird-86ac.webstieworker.workers.dev';
 function send(){if(!WORKER_URL)return;try{fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score:sc,total:Q.length,answers:res})}).catch(function(){})}catch(e){}}
 function result(){show('s3');boom();send();
 var n=0,t=setInterval(function(){n++;$('fr').textContent=n+'/'+Q.length;if(n>=sc)clearInterval(t)},90);if(!sc)$('fr').textContent='0/'+Q.length;
